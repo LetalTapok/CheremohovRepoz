@@ -81,9 +81,18 @@ namespace sem_1_lab_05_save_manager
                                 Console.WriteLine("\n[УСПЕХ] Изменения сохранены.");
                             }
                         }
-                        else if (cmd == "4") CreateBackup(SavesDir, BackupsDir, entry);
-                        else if (cmd == "5") RestoreBackup(SavesDir, BackupsDir, entry);
-                        else if (cmd == "6") DeleteSave(SavesDir, IdxPath, entries, entry);
+                        else if (cmd == "4")
+                        {
+                            CreateBackup(SavesDir, BackupsDir, entry);
+                        }
+                        else if (cmd == "5")
+                        {
+                            RestoreBackup(SavesDir, BackupsDir, entry);
+                        }
+                        else if (cmd == "6")
+                        {
+                            DeleteSave(SavesDir, IdxPath, entries, entry);
+                        }
                     }
                 }
                 else
@@ -120,7 +129,12 @@ namespace sem_1_lab_05_save_manager
 
         public static void SaveIndex(string path, List<SaveEntry> entries)
         {
-            File.WriteAllText(path, JsonConvert.SerializeObject(entries, Formatting.Indented));
+            var settings = new JsonSerializerSettings
+            {
+                Formatting = Formatting.Indented,
+                DateFormatString = "yyyy-MM-ddTHH:mm:ss"
+            };
+            File.WriteAllText(path, JsonConvert.SerializeObject(entries, settings));
         }
 
         public static void PrintSave(SaveEntry entry, SaveData save)
@@ -151,6 +165,10 @@ namespace sem_1_lab_05_save_manager
                 File.Copy(src, Path.Combine(backupDir, entry.FileName), true);
                 Console.WriteLine("Копия создана.");
             }
+            else
+            {
+                Console.WriteLine($"[ОШИБКА] Исходный файл {entry.FileName} не найден. Копия не создана.");
+            }
         }
 
         public static void RestoreBackup(string savesDir, string backupDir, SaveEntry entry)
@@ -167,10 +185,19 @@ namespace sem_1_lab_05_save_manager
         public static void DeleteSave(string savesDir, string idxPath, List<SaveEntry> entries, SaveEntry entry)
         {
             string path = Path.Combine(savesDir, entry.FileName);
-            if (File.Exists(path)) File.Delete(path);
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+                Console.WriteLine("Файл сохранения удален.");
+            }
+            else
+            {
+                Console.WriteLine($"[ВНИМАНИЕ] Файл {entry.FileName} не найден, но запись из индекса будет удалена.");
+            }
+
             entries.Remove(entry);
             SaveIndex(idxPath, entries);
-            Console.WriteLine("Удалено.");
+            Console.WriteLine("Запись удалена из индекса.");
         }
 
         public static SaveEntry AskEntry(List<SaveEntry> entries)

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.28803.202
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "sem-1-lab-09-rpg-character", "sem-1-lab-09-rpg-character\sem-1-lab-09-rpg-character.csproj", "{794BA384-7B44-4D17-9A5E-C278AF260879}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExampleTests", "ExampleTests\ExampleTests\ExampleTests.csproj", "{B5363050-24C4-4F2D-9A52-433868E0ED40}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{794BA384-7B44-4D17-9A5E-C278AF260879}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{794BA384-7B44-4D17-9A5E-C278AF260879}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{794BA384-7B44-4D17-9A5E-C278AF260879}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{794BA384-7B44-4D17-9A5E-C278AF260879}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B5363050-24C4-4F2D-9A52-433868E0ED40}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B5363050-24C4-4F2D-9A52-433868E0ED40}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B5363050-24C4-4F2D-9A52-433868E0ED40}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B5363050-24C4-4F2D-9A52-433868E0ED40}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C02CB791-C69C-4451-A2ED-4A44D31CC66A}
+	EndGlobalSection
+EndGlobal

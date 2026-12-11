@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.28803.202
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "sem-1-lab-07-directory-tree", "sem-1-lab-07-directory-tree\sem-1-lab-07-directory-tree.csproj", "{EB7997C5-9D2B-4214-BC8C-C6D29E9B293F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExampleTests", "ExampleTests\ExampleTests\ExampleTests.csproj", "{F9CEA672-6B00-4975-9161-20608C57FBED}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EB7997C5-9D2B-4214-BC8C-C6D29E9B293F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB7997C5-9D2B-4214-BC8C-C6D29E9B293F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB7997C5-9D2B-4214-BC8C-C6D29E9B293F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB7997C5-9D2B-4214-BC8C-C6D29E9B293F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9CEA672-6B00-4975-9161-20608C57FBED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9CEA672-6B00-4975-9161-20608C57FBED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9CEA672-6B00-4975-9161-20608C57FBED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9CEA672-6B00-4975-9161-20608C57FBED}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A9E78CAD-8D3C-416A-9C1D-1E39C2E85DF1}
+	EndGlobalSection
+EndGlobal

@@ -153,7 +153,7 @@ namespace sem_1_lab_04_event_log
             if (fatalOnServer)
                 return "КРИТИЧЕСКАЯ ОШИБКА: сервер остановлен";
             if (hasError || hasFatal)
-                return "требуется проверка";
+                return "Есть ошибки: требуется проверка";
             return "Сервер работает штатно";
         }
 

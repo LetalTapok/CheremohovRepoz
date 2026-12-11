@@ -8,114 +8,148 @@ namespace sem_1_lab_03_report_generator
     {
         public static string BuildReport(string[] lines)
         {
-            string result = "";
-
-            bool isEventRunning = false;
-            DateTime eventDate = DateTime.MinValue;
-            string winner = "";
+            // флаг, показывающий, что событие идет
+            bool inEvent = false;
+            DateTime eventDay = DateTime.MinValue;
+            string winnerClan = "";
             int winnerPoints = 0;
-            string questItem = "";
-            string consolation = "";
-            int warnings = 0;
-            int errors = 0;
+            string eventItem = "";
+            string consolationReward = "";
+            int warnCount = 0;
+            int errorCount = 0;
 
-            for (int i = 0; i < lines.Length; i++)
+            foreach (string line in lines)
             {
-                string line = lines[i];
-
-               
+                // проверяем начало события
                 if (line.Contains("Событие началось:"))
                 {
-                    isEventRunning = true;
-
-                    
-                    string dateStr = line.Substring(0, 10);
-                    eventDate = DateTime.ParseExact(
-                        dateStr,
-                        "yyyy-MM-dd",
-                        CultureInfo.InvariantCulture);
-
+                    inEvent = true;
+                    string dateString = line.Substring(0, 10);
+                    eventDay = DateTime.ParseExact(dateString, "yyyy-MM-dd", CultureInfo.InvariantCulture);
                     continue;
                 }
 
-                
-                if (isEventRunning && line.Contains("закрыто"))
+                if (inEvent)
                 {
-                    break;
-                }
-
-                
-                if (!isEventRunning) continue;
-
-                
-                if (line.Contains("объявлены победителями"))
-                {
-                    int messageStart = line.IndexOf("] ") + 2;
-                    int winnerEnd = line.IndexOf(" объявлены победителями");
-                    winner = line.Substring(messageStart, winnerEnd - messageStart);
-                }
-
-                
-                if (winner != "")
-                {
-                    string startText = winner + " получили ";
-                    int start = line.IndexOf(startText);
-
-                    if (start >= 0)
+                    // проверяем конец события
+                    if (line.Contains("закрыто"))
                     {
-                        start += startText.Length;
-                        int end = line.IndexOf(" очков", start);
-                        winnerPoints = int.Parse(line.Substring(start, end - start));
+                        break;
+                    }
+
+                    // ищем имя победителя
+                    if (line.Contains("объявлены победителями"))
+                    {
+                        int startPos = line.IndexOf("] ") + 2;
+                        int endPos = line.IndexOf(" объявлены победителями");
+                        winnerClan = line.Substring(startPos, endPos - startPos);
+                    }
+
+                    // ищем очки победителя (безопасно, без исключений)
+                    if (line.Contains("очков события") && !line.Contains("утешительную награду:"))
+                    {
+                        int startPos = line.IndexOf("] ") + 2;
+                        int midPos = line.IndexOf(" получили");
+
+                        if (midPos > startPos)
+                        {
+                            string clanName = line.Substring(startPos, midPos - startPos);
+                            int pStart = midPos + " получили ".Length;
+                            int pEnd = line.IndexOf(" очков", pStart);
+
+                            if (pEnd > pStart)
+                            {
+                                string pointsText = line.Substring(pStart, pEnd - pStart);
+                                int pointsValue;
+
+                                if (int.TryParse(pointsText, out pointsValue))
+                                {
+                                    if (winnerClan == "" || winnerClan == clanName)
+                                    {
+                                        winnerPoints = pointsValue;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // ищем предмет
+                    if (line.Contains("ивентовый предмет:"))
+                    {
+                        string searchString = "ивентовый предмет: ";
+                        int startPos = line.IndexOf(searchString) + searchString.Length;
+                        eventItem = line.Substring(startPos).Trim();
+                    }
+
+                    // ищем утешительную награду и правильно склоняем
+                    if (line.Contains("утешительную награду:"))
+                    {
+                        int startPos = line.IndexOf("] ") + 2;
+                        int midPos = line.IndexOf(" получили");
+
+                        if (midPos > startPos)
+                        {
+                            string clanName = line.Substring(startPos, midPos - startPos);
+
+                            // меняем падеж: делим на слова и заменяем окончания
+                            string[] words = clanName.Split(' ');
+                            if (words.Length == 2)
+                            {
+                                string firstWord = words[0].Substring(0, words[0].Length - 2) + "ых";
+                                string secondWord = words[1].Substring(0, words[1].Length - 1) + "ов";
+                                clanName = firstWord + " " + secondWord;
+                            }
+
+                            int pointsStart = line.IndexOf(": ", midPos) + 2;
+                            int pointsEnd = line.IndexOf(" очков", pointsStart);
+
+                            if (pointsEnd > pointsStart)
+                            {
+                                string pointsValue = line.Substring(pointsStart, pointsEnd - pointsStart);
+                                consolationReward = clanName + ": " + pointsValue + " очков";
+                            }
+                        }
+                    }
+
+                    if (line.Contains("[Warning]"))
+                    {
+                        warnCount++;
+                    }
+
+                    if (line.Contains("[Error]"))
+                    {
+                        errorCount++;
                     }
                 }
-
-               
-                if (line.Contains("ивентовый предмет:"))
-                {
-                    string marker = "ивентовый предмет: ";
-                    int start = line.IndexOf(marker) + marker.Length;
-                    questItem = line.Substring(start);
-                }
-
-                
-                if (line.Contains("утешительную награду:"))
-                {
-                    int msgStart = line.IndexOf("] ") + 2;
-                    int gotIndex = line.IndexOf(" получили");
-
-                    int pointsStart = line.IndexOf(": ", gotIndex) + 2;
-                    int pointsEnd = line.IndexOf(" очков", pointsStart);
-
-                    string teamName = line.Substring(msgStart, gotIndex - msgStart);
-                    string pointsStr = line.Substring(pointsStart, pointsEnd - pointsStart);
-
-                    consolation = teamName + ": " + pointsStr + " очков";
-                }
-
-                
-                if (line.Contains("[Warning]")) warnings++;
-                if (line.Contains("[Error]")) errors++;
             }
 
-            
-            result += "# Итоги события: Восстание Ледяного Пламени\n\n";
-            result += "Дата: " + eventDate.ToString("dd.MM.yyyy") + "\n";
-            result += "Победитель: " + winner + "\n";
-            result += "Очки победителя: " + winnerPoints + "\n";
-            result += "Ивентовый предмет: " + questItem + "\n";
-            result += "Утешительная награда " + consolation + "\n";
-            result += "Предупреждений во время события: " + warnings + "\n";
-            result += "Ошибок во время события: " + errors;
+            // собираем текст отчета
+            string finalReport = "# Итоги события: Восстание Ледяного Пламени\n\n";
+            finalReport += $"Дата: {eventDay:dd.MM.yyyy}\n";
+            finalReport += $"Победитель: {winnerClan}\n";
+            finalReport += $"Очки победителя: {winnerPoints}\n";
+            finalReport += $"Ивентовый предмет: {eventItem}\n";
 
-            return result;
+            if (consolationReward != "")
+            {
+                finalReport += $"Утешительная награда {consolationReward}\n";
+            }
+            else
+            {
+                finalReport += "Утешительная награда: \n";
+            }
+
+            finalReport += $"Предупреждений во время события: {warnCount}\n";
+            finalReport += $"Ошибок во время события: {errorCount}";
+
+            return finalReport;
         }
 
         public static void Main()
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
-
-            string[] lines = File.ReadAllLines("event_server.log");
-            Console.WriteLine(BuildReport(lines));
+            string[] logLines = File.ReadAllLines("event_server.log");
+            Console.WriteLine(BuildReport(logLines));
         }
     }
 }
